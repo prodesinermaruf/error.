@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Room</title>
+  <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+  <div class="chat-container">
+    <header>
+      <h2>💬 Class Chat Room</h2>
+    </header>
+
+    <main id="chatBox"></main>
+
+    <footer>
+      <form id="chatForm">
+        <input type="file" id="imgInput" accept="image/*" hidden>
+        <input type="text" id="messageInput" placeholder="Type a message..." autocomplete="off">
+        <img src="submit.png" id="imgSend" alt="Send" title="Send Image">
+        <button type="submit" id="sendBtn">
+          <img src="submit.png" alt="Send">
+        </button>
+      </form>
+    </footer>
+  </div>
+
+  <script src="chat.js"></script>
+</body>
+</html>

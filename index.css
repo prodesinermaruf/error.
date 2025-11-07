@@ -1,0 +1,279 @@
+/* ===============================
+   Global Styles
+   =============================== */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: #f0f2f5;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===============================
+   Header
+   =============================== */
+header {
+  background-color: #424242;
+  color: white;
+  padding: 15px 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  position: relative;
+  z-index: 10;
+}
+
+header .container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.menu-icon {
+  cursor: pointer;
+  position: absolute;
+  left: 0;
+}
+
+.menu-icon span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  margin: 5px 0;
+  transition: 0.3s;
+}
+
+.title {
+  font-size: 1.2rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ===============================
+   Main Layout
+   =============================== */
+main {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* ===============================
+   Glowing Background
+   =============================== */
+.background-blur {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 700px;
+  height: 700px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(135, 206, 250, 0.6) 0%, rgba(135, 206, 250, 0) 70%);
+  filter: blur(100px);
+  opacity: 0.8;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ===============================
+   Login Container
+   =============================== */
+.login-container {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 40px 50px;
+  backdrop-filter: blur(25px);
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+  width: 90%;
+  max-width: 420px;
+}
+
+/* ===============================
+   Selection Dropdowns
+   =============================== */
+.selection-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  width: 100%;
+}
+
+select {
+  background-color: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 1rem;
+  flex: 1;
+  min-width: 100px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+select:hover {
+  background-color: #f0f0f0;
+}
+
+/* ===============================
+   Buttons
+   =============================== */
+.enter-btn {
+  background-color: #3f3f3f;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 25px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  width: 100%;
+}
+
+.enter-btn:hover {
+  background-color: #2a2a2a;
+}
+
+/* ===============================
+   Student ID Section
+   =============================== */
+.student-id-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+}
+
+.id-input {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 1rem;
+  width: 100%;
+  max-width: 280px;
+  text-align: center;
+  color: #555;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+.main-enter-btn {
+  width: 100%;
+  margin-top: 10px; /* ✅ Adds top space above the button */
+}
+
+.id-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0,123,255,0.25);
+}
+
+/* ===============================
+   Separator & Message
+   =============================== */
+.separator {
+  color: #666;
+  font-style: italic;
+  margin: 10px 0;
+}
+
+#loginMsg {
+  font-size: 0.9rem;
+  color: #333;
+}
+
+/* ===============================
+   Mobile-Friendly Tweaks
+   =============================== */
+@media (max-width: 768px) {
+  .title {
+    font-size: 1rem;
+  }
+
+  .background-blur {
+    width: 500px;
+    height: 500px;
+    filter: blur(80px);
+  }
+
+  .login-container {
+    padding: 25px 30px;
+    width: 95%;
+    border-radius: 15px;
+    gap: 15px;
+  }
+
+  select {
+    width: 100%;
+    font-size: 0.95rem;
+    padding: 8px;
+  }
+
+  .enter-btn {
+    font-size: 1rem;
+    padding: 10px 20px;
+  }
+
+  .id-input {
+    width: 90%;
+    font-size: 0.95rem;
+  }
+}
+
+/* ===============================
+   Extra Small Screens (Phones)
+   =============================== */
+@media (max-width: 480px) {
+  header {
+    padding: 10px 15px;
+  }
+
+  .title {
+    font-size: 0.95rem;
+  }
+
+  .menu-icon span {
+    width: 20px;
+  }
+
+  .login-container {
+    padding: 20px;
+    gap: 12px;
+  }
+
+  .selection-group {
+    flex-direction: column;
+  }
+
+  select {
+    font-size: 0.9rem;
+  }
+
+  .enter-btn {
+    font-size: 0.95rem;
+  }
+
+  .id-input {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+
+  #loginMsg {
+    font-size: 0.85rem;
+  }
+}

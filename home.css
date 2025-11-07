@@ -1,0 +1,257 @@
+/* 🌍 Reset + Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  transition: background 0.5s, color 0.3s;
+  background: url("lightmode2.png") no-repeat center center/cover;
+  color: #222;
+  overflow-x: hidden;
+}
+
+/* 🌙 Dark & Light Mode */
+body.light {
+  background: url("lightmode2.png") no-repeat center center/cover;
+  color: #222;
+}
+body.dark {
+  background: url("darkmode2.png") no-repeat center center/cover;
+  color: #fff;
+}
+
+/* 🧭 Header */
+header {
+  background: rgba(33, 33, 33, 0.95);
+  color: #fff;
+  text-align: center;
+  padding: 12px 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+header h1 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* 🍔 Sidebar toggle button (☰) */
+.menu-toggle {
+  position: absolute;
+  left: 15px;
+  top: 10px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  display: none;
+}
+
+/* 📦 Layout Container */
+.container {
+  display: flex;
+  height: 100vh;
+  padding-top: 50px;
+}
+
+/* 📁 Sidebar */
+.sidebar {
+  width: 240px;
+  background: rgba(45, 45, 45, 0.98);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-bottom: 20px;
+  transition: transform 0.4s ease;
+  position: fixed;
+  top: 50px;
+  left: 0;
+  height: calc(100vh - 50px);
+  z-index: 9;
+  transform: translateX(0);
+}
+
+/* 👤 Profile */
+.profile {
+  text-align: center;
+  padding: 20px 10px;
+  border-bottom: 1px solid #555;
+  position: relative;
+  background: rgba(35, 35, 35, 0.9);
+}
+
+.profile-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  border: 2px solid #5da6ff;
+  margin-bottom: 8px;
+}
+
+.name {
+  font-weight: bold;
+  margin-bottom: 3px;
+  font-size: 15px;
+}
+
+.mobile {
+  font-size: 13px;
+  color: #ccc;
+}
+
+/* ⚙️ Settings icon */
+.settings-icon {
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: #3a3a3a;
+  padding: 6px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.settings-icon:hover {
+  background: #5da6ff;
+  transform: rotate(20deg);
+}
+
+/* 🧭 Navigation Buttons */
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.sidebar button {
+  background: none;
+  border: none;
+  color: #ccc;
+  text-align: left;
+  padding: 12px 20px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+  border-left: 3px solid transparent;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+  background: #3d3d3d;
+  color: #fff;
+  border-left: 3px solid #5da6ff;
+}
+
+/* ⚙️ Settings Popup */
+.settings-popup {
+  display: none;
+  position: absolute;
+  right: 15px;
+  top: 120px;
+  background: #2f2f2f;
+  border-radius: 8px;
+  width: 200px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  z-index: 20;
+  padding: 8px;
+}
+.settings-popup.show {
+  display: block;
+}
+
+.settings-popup button {
+  width: 100%;
+  background: none;
+  border: none;
+  color: #fff;
+  text-align: left;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.settings-popup button:hover {
+  background: #5da6ff;
+}
+
+/* 🧩 Main Content */
+main {
+  flex: 1;
+  margin-left: 240px;
+  padding: 40px;
+  overflow-y: auto;
+  transition: margin-left 0.4s ease;
+}
+
+.welcome {
+  text-align: center;
+  margin-top: 100px;
+}
+
+/* 🎛️ Slide Button */
+.slide-btn {
+  position: fixed;
+  top: 65px;
+  left: 10px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  z-index: 11;
+  transition: 0.3s;
+}
+
+.slide-btn:hover {
+  transform: scale(1.05);
+}
+
+/* 📱 Responsive */
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.active {
+    transform: translateX(0);
+  }
+
+  main {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  header h1 {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-icon {
+    width: 55px;
+    height: 55px;
+  }
+  .sidebar button {
+    font-size: 14px;
+    padding: 10px 15px;
+  }
+  .settings-popup {
+    right: 10px;
+    width: 180px;
+  }
+}
